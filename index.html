@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Last-20% Vibe-Code Rescue — Fixed-Price Engineering Fixes</title>
+  <meta name="description" content="Fixed-price, test-verified rescues for AI-built web apps. Auth & OAuth loops, Supabase RLS security, Stripe webhooks, and production deploys.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090b0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090b0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23222938' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5M16.5 21H23' fill='none' stroke='%2338d39f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Last-20% Rescue home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 8 11 13 6 18"></polyline>
+            <line x1="13" y1="18" x2="19" y2="18"></line>
+          </svg>
+        </span>
+        <span class="brand-name">Last-20% <span class="brand-sub">Rescue</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#fixes">What gets fixed</a>
+        <a href="#teardown">Free teardown</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/krunked-fpv" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-sm btn-primary header-cta" href="#teardown">Free teardown</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Fixed-price rescues · Read-only first
+          </p>
+          <h1 id="hero-title">
+            Built 80% of your app with Lovable, Bolt, Replit, or Cursor — and hit a wall on the last 20%?
+          </h1>
+          <p class="hero-subhead">
+            Fixed-price, test-verified rescues for AI-built web apps. No bloated rewrites, no hourly billing surprises.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#teardown">
+              Request Free Teardown
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#pricing">See Fixed Pricing</a>
+          </div>
+          <ul class="hero-facts" aria-label="Service guarantees">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Minimal, reviewable PRs</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Before / after visual proof</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Exact quote before code changes</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="specimen-wrap" aria-label="Illustrative example of teardown output">
+          <div class="specimen-card">
+            <div class="specimen-bar">
+              <div class="specimen-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="specimen-title">teardown-sample.md</span>
+              <span class="specimen-badge">Example format</span>
+            </div>
+            <div class="specimen-body">
+              <p class="specimen-meta">
+                <span class="meta-key">mode</span> read-only inspection
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span class="meta-key">cost</span> $0
+              </p>
+              <ol class="specimen-list">
+                <li>
+                  <div class="finding-head">
+                    <span class="finding-tag tag-fail">AUTH</span>
+                    <code>app/auth/callback/route.ts:42</code>
+                  </div>
+                  <p>OAuth redirect targets localhost origin in prod; session cookie is dropped after PKCE exchange.</p>
+                </li>
+                <li>
+                  <div class="finding-head">
+                    <span class="finding-tag tag-warn">RLS</span>
+                    <code>supabase/migrations/init.sql:19</code>
+                  </div>
+                  <p><code>orders</code> table has <code>USING (true)</code> on <code>SELECT</code>; anon key exposes every tenant's rows.</p>
+                </li>
+                <li>
+                  <div class="finding-head">
+                    <span class="finding-tag tag-fail">STRIPE</span>
+                    <code>app/api/stripe/webhook/route.ts:28</code>
+                  </div>
+                  <p>Body parsed via <code>req.json()</code> before <code>constructEvent()</code>, causing HMAC signature verification to reject live events.</p>
+                </li>
+              </ol>
+            </div>
+            <div class="specimen-foot">
+              <span>Quoted tier: <strong>Auth + Stripe Wiring</strong></span>
+              <span class="specimen-price">$750 flat</span>
+            </div>
+          </div>
+          <p class="specimen-caption">
+            Illustrative sample showing the exact 3-bullet <code>file:line</code> diagnosis format sent before you pay anything.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- What Gets Fixed -->
+    <section id="fixes" class="section" aria-labelledby="fixes-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">01 / Scope</p>
+          <h2 id="fixes-title">What gets fixed</h2>
+          <p class="section-lead">
+            AI builders scaffold UI and happy paths quickly. Projects stall where sessions, database permissions, payments, and production builds collide.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="fix-card">
+            <div class="fix-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Auth &amp; OAuth Loops</h3>
+            <p class="fix-summary">Supabase Auth, Clerk, NextAuth, broken redirects &amp; sessions.</p>
+            <p class="fix-detail">Callback URL mismatches, PKCE state loss, middleware redirect loops, and SSR cookies that work on localhost but drop after deploy.</p>
+            <ul class="tag-row" aria-label="Covered areas">
+              <li>Supabase Auth</li>
+              <li>Clerk</li>
+              <li>NextAuth</li>
+              <li>SSR Sessions</li>
+            </ul>
+          </article>
+
+          <article class="fix-card">
+            <div class="fix-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Database &amp; RLS Security</h3>
+            <p class="fix-summary">Exposed keys, wide-open Supabase tables, broken migrations.</p>
+            <p class="fix-detail">Leaked service-role secrets in client bundles, missing Row-Level Security policies, cross-tenant data leaks, and half-applied schema changes.</p>
+            <ul class="tag-row" aria-label="Covered areas">
+              <li>RLS Policies</li>
+              <li>Key Audit</li>
+              <li>Postgres</li>
+              <li>Migrations</li>
+            </ul>
+          </article>
+
+          <article class="fix-card">
+            <div class="fix-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Stripe Checkout &amp; Webhooks</h3>
+            <p class="fix-summary">Signature verification, duplicate charges, subscription sync.</p>
+            <p class="fix-detail">Raw-body webhook verification, idempotent checkout &amp; event handlers, cancellation/upgrade entitlement sync, and clean test-to-live cutover.</p>
+            <ul class="tag-row" aria-label="Covered areas">
+              <li>Webhooks</li>
+              <li>HMAC Verify</li>
+              <li>Idempotency</li>
+              <li>Subscriptions</li>
+            </ul>
+          </article>
+
+          <article class="fix-card">
+            <div class="fix-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </div>
+            <h3>Production Deploys &amp; Builds</h3>
+            <p class="fix-summary">CORS, env mismatches, TypeScript/Vite/Next build failures.</p>
+            <p class="fix-detail">Edge vs. Node runtime crashes, broken Vercel/Netlify/Cloudflare builds, missing env separation, and API CORS headers blocking real traffic.</p>
+            <ul class="tag-row" aria-label="Covered areas">
+              <li>CORS &amp; Env</li>
+              <li>TypeScript</li>
+              <li>Vite / Next</li>
+              <li>CI &amp; Deploy</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free 90-Second Read-Only Teardown -->
+    <section id="teardown" class="section section-alt" aria-labelledby="teardown-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">02 / Start here</p>
+          <h2 id="teardown-title">Free 90-Second <span class="nowrap">Read-Only</span> Teardown</h2>
+          <p class="section-lead">
+            See the exact root cause in your own code before paying a dime. No discovery calls, no retainers.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">Step 01</span>
+            <h3>Share your repo / error</h3>
+            <p>Send your app stack, live URL or repository link (read-only access if private), and the exact failing flow or log.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">Step 02</span>
+            <h3>Get a free 3-bullet root-cause diagnosis</h3>
+            <p>Receive pinpoint findings with <code>file:line</code> references and an upfront fixed-price quote before paying a dime.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">Step 03</span>
+            <h3>Pick a fixed-price tier &amp; ship</h3>
+            <p>Get a minimal, test-verified pull request targeting only the broken paths — plus before/after visual proof.</p>
+          </li>
+        </ol>
+
+        <div class="intake-shell" aria-labelledby="intake-heading">
+          <div class="intake-form-pane">
+            <div class="pane-head">
+              <h3 id="intake-heading">Request Free Teardown</h3>
+              <p>Fill what you have. The template updates live so everything lands cleanly in your first message.</p>
+            </div>
+
+            <form id="teardown-form" class="intake-form" novalidate>
+              <fieldset class="field-group">
+                <legend>Built with (optional)</legend>
+                <div class="chip-grid" role="group" aria-label="AI builder tools">
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="Lovable">
+                    <span>Lovable</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="Bolt">
+                    <span>Bolt</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="Replit">
+                    <span>Replit</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="Cursor">
+                    <span>Cursor</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="v0">
+                    <span>v0</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="builder" value="Custom / Other">
+                    <span>Other</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-stack">App stack</label>
+                  <input
+                    id="input-stack"
+                    name="stack"
+                    type="text"
+                    placeholder="Next.js, Supabase, Stripe"
+                    autocomplete="off"
+                  >
+                </div>
+
+                <div class="field-group">
+                  <label for="input-area">Primary blocker</label>
+                  <select id="input-area" name="area">
+                    <option value="Auth &amp; OAuth Loops">Auth &amp; OAuth Loops</option>
+                    <option value="Database &amp; RLS Security">Database &amp; RLS Security</option>
+                    <option value="Stripe Checkout &amp; Webhooks">Stripe Checkout &amp; Webhooks</option>
+                    <option value="Production Deploys &amp; Builds">Production Deploys &amp; Builds</option>
+                    <option value="Full Pre-Launch Hardening">Multiple / Pre-Launch Check</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="input-url">Live URL or repo</label>
+                  <input
+                    id="input-url"
+                    name="url"
+                    type="text"
+                    placeholder="github.com/you/app or live URL"
+                    autocomplete="off"
+                  >
+                </div>
+
+                <div class="field-group">
+                  <label for="input-access">Repo access</label>
+                  <select id="input-access" name="access">
+                    <option value="Public repo">Public repo</option>
+                    <option value="Private repo (will invite read-only)">Private (read-only invite)</option>
+                    <option value="Live URL / logs only for now">Live URL / logs only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-blocker">Exact blocker or error message</label>
+                <textarea
+                  id="input-blocker"
+                  name="blocker"
+                  rows="4"
+                  placeholder="What breaks, expected vs. actual behavior, and exact error line or status code (e.g. 400 webhook signature mismatch after deploy)."
+                ></textarea>
+              </div>
+
+              <p class="security-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>Never paste <code>.env</code> secrets, service-role keys, or live Stripe keys here.</span>
+              </p>
+            </form>
+          </div>
+
+          <div class="intake-preview-pane">
+            <div class="preview-bar">
+              <span class="preview-label">Diagnostic template · Markdown</span>
+              <button type="button" class="btn-ghost" id="btn-reset">Reset</button>
+            </div>
+            <pre class="preview-code" id="brief-preview" tabindex="0" aria-label="Generated teardown diagnostic brief"></pre>
+
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary" id="btn-copy">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="btn-copy-label">Copy template</span>
+              </button>
+              <a class="btn btn-secondary" id="btn-email" href="mailto:?subject=Free%20Teardown%20Request">
+                Draft email
+              </a>
+              <a
+                class="btn btn-secondary"
+                id="btn-github"
+                href="https://github.com/krunked-fpv"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="btn-github-label">GitHub profile</span>
+              </a>
+            </div>
+
+            <p class="preview-status" id="intake-status" role="status" aria-live="polite">
+              Zero backend, zero trackers — composed locally in your browser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fixed-Price Rescue Tiers -->
+    <section id="pricing" class="section" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">03 / Pricing</p>
+          <h2 id="pricing-title">Fixed-price rescue tiers</h2>
+          <p class="section-lead">
+            One flat payment via Stripe. Direct engineering fixes with clear deliverables — no hourly meter running.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="tier-card">
+            <div class="tier-top">
+              <p class="tier-kicker">Single blocker</p>
+              <h3>Targeted Fix</h3>
+              <p class="tier-price"><span class="price-amount">$350</span> <span class="price-unit">fixed</span></p>
+              <p class="tier-desc">One stubborn bug, broken deploy, CORS/env failure, or single broken flow.</p>
+            </div>
+            <ul class="tier-list">
+              <li>Isolated root-cause fix on a clean branch / PR</li>
+              <li>Zero unrelated refactoring or framework churn</li>
+              <li>Targeted verification check or reproduction test</li>
+              <li>Before / after visual proof of the fixed flow</li>
+            </ul>
+            <div class="tier-foot">
+              <a
+                class="btn btn-secondary btn-block"
+                href="https://buy.stripe.com/7sY00i5fF4Cq96K2bg4Ni00"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Targeted Fix — $350
+              </a>
+            </div>
+          </article>
+
+          <article class="tier-card tier-featured" aria-label="Most common tier: Auth + Stripe Wiring">
+            <div class="tier-top">
+              <div class="tier-kicker-row">
+                <p class="tier-kicker">Auth + Billing</p>
+                <span class="popular-badge">Most Common</span>
+              </div>
+              <h3>Auth + Stripe Wiring</h3>
+              <p class="tier-price"><span class="price-amount">$750</span> <span class="price-unit">fixed</span></p>
+              <p class="tier-desc">End-to-end login/OAuth, Supabase RLS lock-down, and verified Stripe checkout/webhook sync.</p>
+            </div>
+            <ul class="tier-list">
+              <li>Login, OAuth callbacks &amp; session persistence fixed</li>
+              <li>Supabase Row-Level Security audit &amp; lock-down</li>
+              <li>Stripe checkout + raw-body webhook signature sync</li>
+              <li>Test-verified PR + before / after visual proof</li>
+            </ul>
+            <div class="tier-foot">
+              <a
+                class="btn btn-primary btn-block"
+                href="https://buy.stripe.com/cNi4gyfUj2ui4Qu4jo4Ni01"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Auth + Stripe — $750
+              </a>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div class="tier-top">
+              <p class="tier-kicker">Ship-ready sweep</p>
+              <h3>Full Pre-Launch Hardening</h3>
+              <p class="tier-price"><span class="price-amount">$1,250</span> <span class="price-unit">fixed</span></p>
+              <p class="tier-desc">Complete security sweep (secret/key audit, RLS, auth, billing), critical bug extermination, and clean production deploy with verification proof.</p>
+            </div>
+            <ul class="tier-list">
+              <li>Secret, env &amp; client-bundle key exposure sweep</li>
+              <li>Auth, RLS &amp; Stripe billing hardened end-to-end</li>
+              <li>Critical bug fixes + clean production build</li>
+              <li>Full PR summary, checks &amp; desktop/mobile proof</li>
+            </ul>
+            <div class="tier-foot">
+              <a
+                class="btn btn-secondary btn-block"
+                href="https://buy.stripe.com/14A4gyfUjgl8gzc8zE4Ni02"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Full Rescue — $1,250
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          Not sure which tier fits? Start with the <a href="#teardown">free teardown</a> — I'll quote the exact fixed price before we touch a line of code.
+        </p>
+      </div>
+    </section>
+
+    <!-- Engineering FAQ -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="section-index">04 / Practical details</p>
+          <h2 id="faq-title">How rescues run</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What do you need for the free 90-second teardown?</summary>
+            <p>Your stack, a public repo link (or temporary read-only invite for private repos), and the exact failing flow or error log. Never send live production secrets during diagnosis.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will you rewrite my codebase into a different stack?</summary>
+            <p>No. Changes stay surgical inside your existing framework, folders, and conventions so you can keep iterating smoothly in Lovable, Bolt, Replit, or Cursor afterward.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does "test-verified" include?</summary>
+            <p>A clean, reviewable pull request with passing typecheck/build commands, targeted verification for the failing path, and before/after desktop and mobile screenshots where UI flows apply.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is private repository access handled?</summary>
+            <p>Private code is inspected read-only first, kept strictly confidential, and never shared. You stay repository owner and can revoke collaborator access immediately after merging the PR.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Last-20% Rescue</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-meta">Direct engineering rescues via <a href="https://github.com/krunked-fpv" target="_blank" rel="noopener noreferrer">@krunked-fpv</a></span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#fixes">Scope</a>
+        <a href="#teardown">Free teardown</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/krunked-fpv" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Optional zero-backend intake routing (leave empty to work out of the box).
+      // See DEPLOY.md for quick customization notes.
+      var SITE_CONFIG = {
+        githubProfile: 'https://github.com/krunked-fpv',
+        githubIntakeRepo: '', // e.g. 'krunked-fpv/vibe-code-rescue'
+        contactEmail: 'krunkedlabs@gmail.com'      // e.g. 'rescue@yourdomain.com'
+      };
+
+      // Theme toggle (honors OS prefers-color-scheme by default)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var mqLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+      function currentEffectiveTheme() {
+        var explicit = root.getAttribute('data-theme');
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        return mqLight && mqLight.matches ? 'light' : 'dark';
+      }
+
+      function syncThemeButton() {
+        if (!themeBtn) return;
+        var active = currentEffectiveTheme();
+        var next = active === 'dark' ? 'light' : 'dark';
+        themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+        themeBtn.setAttribute('title', 'Switch to ' + next + ' theme');
+        themeBtn.setAttribute('aria-pressed', active === 'light' ? 'true' : 'false');
+      }
+
+      try {
+        var savedTheme = window.localStorage.getItem('rescue-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          root.setAttribute('data-theme', savedTheme);
+        }
+      } catch (_err) {
+        // Ignore storage errors in private or file:// contexts
+      }
+      syncThemeButton();
+
+      if (mqLight && mqLight.addEventListener) {
+        mqLight.addEventListener('change', syncThemeButton);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = currentEffectiveTheme() === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            window.localStorage.setItem('rescue-theme', next);
+          } catch (_err) {
+            // Ignore storage errors
+          }
+          syncThemeButton();
+        });
+      }
+
+      // Teardown intake template builder
+      var form = document.getElementById('teardown-form');
+      var previewEl = document.getElementById('brief-preview');
+      var copyBtn = document.getElementById('btn-copy');
+      var copyLabel = document.getElementById('btn-copy-label');
+      var resetBtn = document.getElementById('btn-reset');
+      var emailLink = document.getElementById('btn-email');
+      var githubLink = document.getElementById('btn-github');
+      var githubLabel = document.getElementById('btn-github-label');
+      var statusEl = document.getElementById('intake-status');
+
+      if (!form || !previewEl) return;
+
+      var defaultStatus = 'Zero backend, zero trackers — composed locally in your browser.';
+      var copyTimer = null;
+
+      function parseGithubRepo(raw) {
+        if (!raw) return '';
+        var match = raw.trim().match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git|\/.*)?$/i);
+        return match ? match[1] : '';
+      }
+
+      function detectPagesRepo() {
+        var host = window.location && window.location.hostname ? window.location.hostname : '';
+        if (!/\.github\.io$/i.test(host)) return '';
+        var owner = host.split('.')[0];
+        var seg = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').split('/')[0];
+        if (!owner) return '';
+        return seg ? owner + '/' + seg : owner + '/' + host;
+      }
+
+      function getFormData() {
+        var checked = form.querySelectorAll('input[name="builder"]:checked');
+        var builders = [];
+        for (var i = 0; i < checked.length; i++) {
+          builders.push(checked[i].value);
+        }
+        return {
+          builders: builders,
+          stack: (document.getElementById('input-stack').value || '').trim(),
+          area: (document.getElementById('input-area').value || 'Auth & OAuth Loops').trim(),
+          url: (document.getElementById('input-url').value || '').trim(),
+          access: (document.getElementById('input-access').value || 'Public repo').trim(),
+          blocker: (document.getElementById('input-blocker').value || '').trim()
+        };
+      }
+
+      function buildTemplate(data) {
+        var builtWith = data.builders.length ? data.builders.join(', ') : '[Lovable / Bolt / Replit / Cursor]';
+        var stack = data.stack || '[e.g. Next.js, Supabase, Stripe, Vercel]';
+        var target = data.url || '[https://github.com/you/app or live URL]';
+        var blocker = data.blocker || '[Describe failing flow, expected vs. actual behavior, and exact error line]';
+
+        return [
+          '### Free 90-Second Read-Only Teardown Request',
+          '',
+          '- **Primary blocker:** ' + data.area,
+          '- **Built with:** ' + builtWith,
+          '- **App stack:** ' + stack,
+          '- **Live URL / repo:** ' + target,
+          '- **Repo access:** ' + data.access,
+          '',
+          '#### Exact error / failing flow',
+          blocker,
+          '',
+          '---',
+          'Requested: 3-bullet root-cause diagnosis (`file:line`) + upfront fixed-price tier quote.',
+          'Note: No secrets or `.env` keys included.'
+        ].join('\n');
+      }
+
+      function updatePreview() {
+        var data = getFormData();
+        var body = buildTemplate(data);
+        var subject = '[Teardown] ' + data.area + (data.stack ? ' — ' + data.stack.slice(0, 48) : '');
+
+        previewEl.textContent = body;
+
+        var emailHref = 'mailto:' + encodeURIComponent(SITE_CONFIG.contactEmail)
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+        emailLink.setAttribute('href', emailHref);
+
+        var targetRepo = SITE_CONFIG.githubIntakeRepo.trim() || detectPagesRepo();
+        if (!targetRepo && data.access === 'Public repo') {
+          targetRepo = parseGithubRepo(data.url);
+        }
+
+        if (targetRepo) {
+          var issueHref = 'https://github.com/' + targetRepo + '/issues/new'
+            + '?title=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(body);
+          githubLink.setAttribute('href', issueHref);
+          githubLink.dataset.mode = 'issue';
+          githubLabel.textContent = 'Draft GitHub issue';
+        } else {
+          githubLink.setAttribute('href', SITE_CONFIG.githubProfile);
+          githubLink.dataset.mode = 'profile';
+          githubLabel.textContent = 'Open GitHub';
+        }
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { onDone(true); },
+            function () { onDone(fallbackCopy(text)); }
+          );
+          return;
+        }
+        onDone(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function flashStatus(message, copiedButton) {
+        statusEl.textContent = message;
+        if (copyTimer) window.clearTimeout(copyTimer);
+        if (copiedButton && copyLabel) {
+          copyLabel.textContent = 'Copied';
+          copyBtn.classList.add('is-copied');
+        }
+        copyTimer = window.setTimeout(function () {
+          if (copyLabel) copyLabel.textContent = 'Copy template';
+          copyBtn.classList.remove('is-copied');
+          statusEl.textContent = defaultStatus;
+        }, 2800);
+      }
+
+      form.addEventListener('input', updatePreview);
+      form.addEventListener('change', updatePreview);
+
+      copyBtn.addEventListener('click', function () {
+        copyText(previewEl.textContent || '', function (ok) {
+          if (ok) {
+            flashStatus('Diagnostic template copied — paste into GitHub, email, or DM.', true);
+          } else {
+            flashStatus('Select the template box and copy manually.', false);
+          }
+        });
+      });
+
+      githubLink.addEventListener('click', function () {
+        if (githubLink.dataset.mode === 'profile') {
+          copyText(previewEl.textContent || '', function (ok) {
+            if (ok) {
+              flashStatus('Template copied while opening @krunked-fpv on GitHub.', false);
+            }
+          });
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        updatePreview();
+        flashStatus('Template cleared.', false);
+      });
+
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
